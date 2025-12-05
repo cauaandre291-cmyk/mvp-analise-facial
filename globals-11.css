@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Cores personalizadas */
+  --color-primary: oklch(0.6 0.25 270);
+  --color-secondary: oklch(0.7 0.25 330);
+  
+  /* Fontes */
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: oklch(0.98 0.01 270);
+  color: oklch(0.2 0.01 270);
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: oklch(0.15 0.01 270);
+    color: oklch(0.95 0.01 270);
+  }
+}
+
+/* Animações customizadas */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Scrollbar customizada */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: oklch(0.95 0.01 270);
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.6 0.25 270);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.5 0.25 270);
+}
+
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-track {
+    background: oklch(0.2 0.01 270);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.4 0.15 270);
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.5 0.15 270);
+  }
+}
